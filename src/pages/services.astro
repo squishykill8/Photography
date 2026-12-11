@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { getGalleries, getServices, slugify } from '../lib/content';
+
+const s = await getServices();
+const galleries = await getGalleries();
+const coverFor = (slug?: string) => galleries.find((g) => g.id === slug)?.data;
+const sections = s.categories.map((c) => ({ ...c, id: slugify(c.title), cover: coverFor(c.gallery) }));
+const inquireHref = (type?: string) => `/contact/${type ? `?type=${encodeURIComponent(type)}` : ''}#inquire`;
+---
+
+<Base title={s.heading} description={s.intro}>
+  <header class="intro narrow">
+    <p class="eyebrow">Services</p>
+    <h1>{s.heading}</h1>
+    {s.intro && <p class="lead">{s.intro}</p>}
+    {
+      sections.length > 1 && (
+        <nav class="jump" aria-label="Services">
+          {sections.map((c) => <a href={`#${c.id}`}>{c.title}</a>)}
+        </nav>
+      )
+    }
+  </header>
+
+  {
+    sections.map((c) => (
+      <section id={c.id} class="service">
+        <div class="container">
+          <div class="service-head">
+            {c.cover && (
+              <a class="cover" href={`/${c.gallery}/`} aria-label={`View the ${c.cover.title} gallery`}>
+                <Image src={c.cover.cover} alt={c.cover.coverAlt} widths={[500, 900, 1300]} sizes="(max-width: 860px) 100vw, 40vw" layout="none" />
+              </a>
+            )}
+            <div class="service-text">
+              <h2>{c.title}</h2>
+              {c.intro && <p>{c.intro}</p>}
+              {c.cover && <a class="text-link" href={`/${c.gallery}/`}>See the {c.cover.title.toLowerCase()} gallery →</a>}
+            </div>
+          </div>
+
+          <div class="packages">
+            {c.packages.map((p) => (
+              <article class:list={['package', { highlight: p.highlight }]}>
+                {p.highlight && <span class="badge">Most popular</span>}
+                <h3>{p.name}</h3>
+                <p class="price">
+                  {p.priceNote && <span class="note">{p.priceNote}</span>}
+                  <span class="amount">{p.price}</span>
+                </p>
+                {p.description && <p class="desc">{p.description}</p>}
+                {p.includes.length > 0 && (
+                  <ul class="includes">
+                    {p.includes.map((i) => <li>{i}</li>)}
+                  </ul>
+                )}
+                <a class="btn" href={inquireHref(c.inquiryType)}>Inquire</a>
+              </article>
+            ))}
+          </div>
+
+          {c.addOns.length > 0 && (
+            <div class="addons">
+              <h3>Add-ons</h3>
+              <ul>
+                {c.addOns.map((a) => (
+                  <li>
+                    <span>{a.name}</span>
+                    <span class="dots" aria-hidden="true" />
+                    <span>{a.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </section>
+    ))
+  }
+
+  <div class="closing narrow">
+    {s.footnote && <p class="footnote">{s.footnote}</p>}
+    <h2>Don't see exactly what you need?</h2>
+    <p>Custom quotes are always welcome.</p>
+    <a class="btn" href="/contact/#inquire">Get in touch</a>
+  </div>
+</Base>
+
+<style>
+  .intro { text-align: center; padding-block: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+  .lead { color: var(--muted); font-size: 1.05rem; }
+  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; margin-top: 2rem; }
+  .jump a {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .service { padding-block: clamp(3rem, 7vw, 5rem); scroll-margin-top: 60px; }
+  .service:nth-of-type(even) { background: var(--bg-alt); }
+  .service-head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  .service-head:not(:has(.cover)) { grid-template-columns: 1fr; text-align: center; }
+  .cover { display: block; overflow: hidden; aspect-ratio: 3 / 2; background: var(--bg-alt); }
+  .cover :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+  .cover:hover :global(img) { transform: scale(1.03); }
+  .service-text p { color: var(--muted); font-size: 1.05rem; max-width: 34em; }
+  .text-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    align-items: stretch;
+  }
+  .package {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .service:nth-of-type(odd) .package { background: var(--bg-alt); border-color: transparent; }
+  .package.highlight { border: 1px solid var(--accent) !important; }
+  .badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% -50%;
+    padding: 0.3rem 0.9rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .package h3 { font-size: 1.7rem; margin-bottom: 0.75rem; }
+  .price { margin: 0 0 1rem; display: grid; gap: 0.1rem; }
+  .note { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .amount { font-family: var(--font-heading), serif; font-size: 2.6rem; line-height: 1.1; color: var(--accent); }
+  .desc { color: var(--muted); margin: 0 0 1.25rem; }
+  .includes {
+    list-style: none;
+    padding: 1.25rem 0 0;
+    margin: 0 0 1.75rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+    text-align: left;
+    flex: 1;
+  }
+  .includes li { position: relative; padding-left: 1.6rem; }
+  .includes li::before {
+    content: '';
+    position: absolute;
+    left: 0.15rem;
+    top: 0.5em;
+    width: 0.7rem;
+    height: 0.38rem;
+    border-left: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    rotate: -45deg;
+  }
+  .package .btn { margin-top: auto; align-self: center; }
+  .package.highlight .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .addons { max-width: 640px; margin: clamp(2.5rem, 5vw, 3.5rem) auto 0; }
+  .addons h3 { text-align: center; font-size: 1.5rem; }
+  .addons ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .addons li { display: flex; align-items: baseline; gap: 0.75rem; }
+  .dots { flex: 1; border-bottom: 1px dotted var(--muted); opacity: 0.5; translate: 0 -0.3em; }
+
+  .closing { text-align: center; padding-block: clamp(3rem, 7vw, 5rem); }
+  .footnote { color: var(--muted); font-size: 0.95rem; margin-bottom: 3rem; }
+  .closing h2 + p { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .service-head { grid-template-columns: 1fr; }
+  }
+</style>

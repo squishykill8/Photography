@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
 // Each of these collections holds a single entry edited in the admin panel.
-async function single<C extends 'settings' | 'home' | 'contact'>(name: C) {
+async function single<C extends 'settings' | 'home' | 'contact' | 'services'>(name: C) {
   const [entry] = await getCollection(name);
   if (!entry) throw new Error(`Missing content in src/content/${name}/`);
   return entry.data;
@@ -10,6 +10,11 @@ async function single<C extends 'settings' | 'home' | 'contact'>(name: C) {
 export const getSettings = () => single('settings');
 export const getHome = () => single('home');
 export const getContact = () => single('contact');
+export const getServices = () => single('services');
+
+/** URL-friendly id for a services category, e.g. "Weddings" -> "weddings". */
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export async function getGalleries() {
   const all = await getCollection('galleries');

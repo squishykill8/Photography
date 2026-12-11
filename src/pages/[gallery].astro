@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
-import { getGalleries, withDetails } from '../lib/content';
+import { getGalleries, getServices, slugify, withDetails } from '../lib/content';
 
 // One page per gallery file in src/content/galleries (e.g. /landscape, /wedding).
 export async function getStaticPaths() {
@@ -13,6 +13,10 @@ export async function getStaticPaths() {
 const { g } = Astro.props;
 const { Content } = await render(g);
 const photos = withDetails(g.data.photos, g.data.photoDetails, `${g.data.title} photograph`);
+const service = (await getServices()).categories.find((c) => c.gallery === g.id);
+const contactHref = service?.inquiryType
+  ? `/contact/?type=${encodeURIComponent(service.inquiryType)}#inquire`
+  : '/contact/#inquire';
 const plain = g.body?.replace(/\s+/g, ' ').trim().slice(0, 160);
 ---
 
@@ -33,7 +37,10 @@ const plain = g.body?.replace(/\s+/g, ' ').trim().slice(0, 160);
   </section>
   <div class="cta narrow">
     <h2>Interested in a {g.data.title.toLowerCase()} session?</h2>
-    <a class="btn" href="/contact/">Get in touch</a>
+    <div class="buttons">
+      {service && <a class="btn" href={`/services/#${slugify(service.title)}`}>Packages &amp; pricing</a>}
+      <a class="btn" href={contactHref}>Get in touch</a>
+    </div>
   </div>
 </Base>
 
@@ -43,4 +50,5 @@ const plain = g.body?.replace(/\s+/g, ' ').trim().slice(0, 160);
   .gallery { padding-bottom: 2rem; }
   .empty { text-align: center; color: var(--muted); }
   .cta { text-align: center; padding-block: clamp(3rem, 7vw, 5rem); }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
 </style>

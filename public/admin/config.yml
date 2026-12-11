@@ -21,7 +21,7 @@ collections:
     label_singular: Gallery
     description: >
       One gallery per type of photography. Each gallery gets its own page and
-      appears in the menu, ordered by "Menu order". Don't name a gallery "Contact" or "Thanks".
+      appears in the menu, ordered by "Menu order". Don't name a gallery "Contact", "Services" or "Thanks".
     folder: src/content/galleries
     create: true
     delete: true
@@ -70,6 +70,54 @@ collections:
           - { label: Sub-headline, name: subheadline, widget: string, required: false }
           - { label: Banner button text, name: buttonText, widget: string, required: false, hint: "Leave empty to hide the button." }
           - { label: Portfolio section heading, name: galleriesHeading, widget: string, default: Portfolio }
+
+      - name: services
+        label: Services & Pricing page
+        file: src/content/services/services.json
+        fields:
+          - { label: Heading, name: heading, widget: string }
+          - { label: Intro, name: intro, widget: text, required: false }
+          - label: Services
+            name: categories
+            label_singular: Service
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "Each service gets its own section on the page and a link in its jump menu. Drag to reorder."
+            fields:
+              - { label: Title, name: title, widget: string, hint: "e.g. Weddings" }
+              - label: Matching gallery
+                name: gallery
+                widget: relation
+                collection: galleries
+                value_field: "{{slug}}"
+                search_fields: [title]
+                display_fields: [title]
+                required: false
+                hint: "Shows that gallery's cover photo here, and adds a \"Packages & pricing\" button to that gallery's page."
+              - { label: Contact form choice, name: inquiryType, widget: string, required: false, hint: "When visitors click Inquire, this is pre-selected in the contact form's \"I'm interested in\" list. Must match one of the Inquiry types on the About & Contact page." }
+              - { label: Intro, name: intro, widget: text, required: false }
+              - label: Packages
+                name: packages
+                label_singular: Package
+                widget: list
+                summary: "{{fields.name}}: {{fields.price}}"
+                fields:
+                  - { label: Package name, name: name, widget: string }
+                  - { label: Price, name: price, widget: string, hint: "Write it as you want it shown, e.g. $1,200" }
+                  - { label: Price note, name: priceNote, widget: string, required: false, hint: "Small text above the price, e.g. \"starting at\" or \"half day\"." }
+                  - { label: Short description, name: description, widget: string, required: false }
+                  - { label: What's included, name: includes, widget: list, required: false, hint: "One item per line." }
+                  - { label: Highlight as most popular, name: highlight, widget: boolean, default: false }
+              - label: Add-ons
+                name: addOns
+                label_singular: Add-on
+                widget: list
+                required: false
+                summary: "{{fields.name}}: {{fields.price}}"
+                fields:
+                  - { label: Add-on, name: name, widget: string }
+                  - { label: Price, name: price, widget: string }
+          - { label: Note at the bottom, name: footnote, widget: text, required: false, hint: "e.g. travel, deposits, booking policy." }
 
       - name: contact
         label: About & Contact page

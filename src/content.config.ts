@@ -75,4 +75,38 @@ const contact = defineCollection({
     }),
 });
 
-export const collections = { settings, home, galleries, contact };
+const services = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/services' }),
+  schema: z.object({
+    heading: z.string().default('Services & Pricing'),
+    intro: z.string().optional(),
+    categories: z
+      .array(
+        z.object({
+          title: z.string(),
+          // Optional: the gallery this service matches (its cover photo is shown, and the gallery links here).
+          gallery: z.string().optional(),
+          // Preselects this choice in the contact form's "I'm interested in" dropdown.
+          inquiryType: z.string().optional(),
+          intro: z.string().optional(),
+          packages: z
+            .array(
+              z.object({
+                name: z.string(),
+                price: z.string(),
+                priceNote: z.string().optional(),
+                description: z.string().optional(),
+                includes: z.array(z.string()).default([]),
+                highlight: z.boolean().default(false),
+              }),
+            )
+            .default([]),
+          addOns: z.array(z.object({ name: z.string(), price: z.string() })).default([]),
+        }),
+      )
+      .default([]),
+    footnote: z.string().optional(),
+  }),
+});
+
+export const collections = { settings, home, galleries, contact, services };

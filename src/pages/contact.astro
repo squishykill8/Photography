@@ -24,7 +24,7 @@ const paragraphs = c.bio.split(/\n\s*\n/);
     </div>
   </section>
 
-  <section class="section form-wrap">
+  <section class="section form-wrap" id="inquire">
     <div class="narrow">
       <h2 class="section-title">{c.formHeading}</h2>
       <!-- Netlify detects this form automatically when the site is deployed and emails you each submission. -->
@@ -54,6 +54,23 @@ const paragraphs = c.bio.split(/\n\s*\n/);
   </section>
 </Base>
 
+<script>
+  // Pre-select the service when arriving from an "Inquire" button (e.g. /contact/?type=Wedding).
+  const type = new URLSearchParams(location.search).get('type');
+  const select = document.querySelector<HTMLSelectElement>('select[name="inquiry"]');
+  if (type && select) {
+    const match = [...select.options].find((o) => o.value.toLowerCase() === type.toLowerCase());
+    if (match) select.value = match.value;
+  }
+  // Jump to the form when the link asks for it, even after photos above it finish loading.
+  if (location.hash === '#inquire') {
+    const form = document.getElementById('inquire');
+    const jump = () => form?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    jump();
+    window.addEventListener('load', jump, { once: true });
+  }
+</script>
+
 <style>
   .about {
     display: grid;
@@ -75,7 +92,7 @@ const paragraphs = c.bio.split(/\n\s*\n/);
   }
   .details a { text-decoration: none; border-bottom: 1px solid var(--accent); }
 
-  .form-wrap { background: var(--bg-alt); }
+  .form-wrap { background: var(--bg-alt); scroll-margin-top: 60px; }
   form { display: grid; gap: 1.25rem; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   label {

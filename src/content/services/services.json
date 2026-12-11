@@ -1,0 +1,116 @@
+{
+  "heading": "Services & Pricing",
+  "intro": "Every session is tailored to you. These packages are a starting point; get in touch and I'll put together a quote that fits your day, your family, or your space.",
+  "categories": [
+    {
+      "title": "Weddings",
+      "gallery": "wedding",
+      "inquiryType": "Wedding",
+      "intro": "Documentary-style coverage of your day, from getting ready to the last dance.",
+      "packages": [
+        {
+          "name": "Elopement",
+          "price": "$1,200",
+          "priceNote": "starting at",
+          "description": "For intimate ceremonies and courthouse weddings.",
+          "includes": ["Up to 2 hours of coverage", "Online gallery of 150+ edited photos", "Print release", "Delivery within 3 weeks"],
+          "highlight": false
+        },
+        {
+          "name": "Classic",
+          "price": "$3,200",
+          "priceNote": "starting at",
+          "description": "Full coverage of the ceremony and reception.",
+          "includes": ["Up to 8 hours of coverage", "Engagement session", "Online gallery of 500+ edited photos", "Print release", "Delivery within 6 weeks"],
+          "highlight": true
+        },
+        {
+          "name": "Collection",
+          "price": "$4,800",
+          "priceNote": "starting at",
+          "description": "The complete story, with a second photographer.",
+          "includes": ["Up to 10 hours of coverage", "Second photographer", "Engagement session", "Online gallery of 700+ edited photos", "10×10 heirloom album", "Delivery within 6 weeks"],
+          "highlight": false
+        }
+      ],
+      "addOns": [
+        { "name": "Additional hour of coverage", "price": "$300" },
+        { "name": "Second photographer (per hour)", "price": "$150" },
+        { "name": "Rehearsal dinner coverage", "price": "$600" }
+      ]
+    },
+    {
+      "title": "Portraits",
+      "gallery": "portrait",
+      "inquiryType": "Portrait",
+      "intro": "Relaxed, natural portraits on location or in the studio.",
+      "packages": [
+        {
+          "name": "Headshots",
+          "price": "$250",
+          "priceNote": "",
+          "description": "Professional headshots for work and social profiles.",
+          "includes": ["30-minute session", "1 location", "5 retouched photos"],
+          "highlight": false
+        },
+        {
+          "name": "Portrait Session",
+          "price": "$450",
+          "priceNote": "",
+          "description": "Individuals, couples, and engagement photos.",
+          "includes": ["1-hour session", "Up to 2 locations", "Outfit changes welcome", "Online gallery of 40+ edited photos"],
+          "highlight": true
+        },
+        {
+          "name": "Family",
+          "price": "$550",
+          "priceNote": "",
+          "description": "Families and kids, including extended family.",
+          "includes": ["90-minute session", "Up to 8 people", "Online gallery of 60+ edited photos", "Print release"],
+          "highlight": false
+        }
+      ],
+      "addOns": [
+        { "name": "Additional retouched photo", "price": "$25" },
+        { "name": "Additional person (family sessions)", "price": "$20" }
+      ]
+    },
+    {
+      "title": "Interiors",
+      "gallery": "interior",
+      "inquiryType": "Interior",
+      "intro": "Architectural and interior photography for designers, realtors, and hospitality.",
+      "packages": [
+        {
+          "name": "Listing",
+          "price": "$350",
+          "priceNote": "starting at",
+          "description": "Real estate and short-term rental listings.",
+          "includes": ["Homes up to 2,500 sq ft", "25 edited photos", "Next-day delivery"],
+          "highlight": false
+        },
+        {
+          "name": "Design Portfolio",
+          "price": "$900",
+          "priceNote": "half day",
+          "description": "Styled photography for designers and architects.",
+          "includes": ["Up to 4 hours on site", "Styling assistance", "15 fully retouched images", "Commercial usage license"],
+          "highlight": true
+        },
+        {
+          "name": "Commercial",
+          "price": "$1,600",
+          "priceNote": "full day",
+          "description": "Hotels, restaurants, offices, and larger projects.",
+          "includes": ["Up to 8 hours on site", "30 fully retouched images", "Detail and lifestyle shots", "Commercial usage license"],
+          "highlight": false
+        }
+      ],
+      "addOns": [
+        { "name": "Twilight exterior photos", "price": "$200" },
+        { "name": "Drone aerials", "price": "$250" }
+      ]
+    }
+  ],
+  "footnote": "Travel within 50 miles is included. A 30% retainer reserves your date, and the balance is due a week before your session."
+}

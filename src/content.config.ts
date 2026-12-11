@@ -72,6 +72,8 @@ const contact = defineCollection({
       formHeading: z.string().default('Get in touch'),
       inquiryTypes: z.array(z.string()).default(['Wedding', 'Portrait', 'Interior', 'Landscape print', 'Other']),
       thanksMessage: z.string().default("Thank you! I'll get back to you within two business days."),
+      // Web3Forms access key: messages from the contact form are emailed to the address it was created for.
+      formAccessKey: z.string().optional(),
     }),
 });
 

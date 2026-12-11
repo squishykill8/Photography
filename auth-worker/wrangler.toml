@@ -1,0 +1,13 @@
+# Cloudflare Worker that handles "Login with GitHub" for /admin. Deploy with:
+#   npx wrangler deploy --config auth-worker/wrangler.toml
+name = "dzung-photography-admin-login"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# The GitHub OAuth app's Client ID (not secret). Its Client Secret is stored in Cloudflare:
+#   npx wrangler secret put GITHUB_CLIENT_SECRET --config auth-worker/wrangler.toml
+GITHUB_CLIENT_ID = "Ov23liVq1inW8yGxnZn8"
+# Sites allowed to use this sign-in. Add your own domain here if you get one.
+ALLOWED_DOMAINS = "dzung-photography.pages.dev, *.dzung-photography.pages.dev, localhost"

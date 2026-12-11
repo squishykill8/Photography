@@ -3,3 +3,9 @@ dist/
 .astro/
 .netlify/
 .DS_Store
+
+# Cloudflare
+.wrangler/
+.dev.vars
+auth-worker/.wrangler/
+auth-worker/.dev.vars

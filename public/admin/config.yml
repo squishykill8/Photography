@@ -5,9 +5,11 @@ backend:
   name: github
   repo: squishykill8/Photography
   branch: main
+  # "Login with GitHub" helper running on Cloudflare (see auth-worker/ and the README).
+  base_url: https://dzung-photography-admin-login.dzungphotography.workers.dev
 
-site_url: https://dzung-photography.netlify.app
-display_url: https://dzung-photography.netlify.app
+site_url: https://dzung-photography.pages.dev
+display_url: https://dzung-photography.pages.dev
 logo_url: /favicon.svg
 
 # Where uploaded photos are stored. They're saved as "@uploads/name.jpg", which the
@@ -133,6 +135,7 @@ collections:
           - { label: Form heading, name: formHeading, widget: string }
           - { label: Inquiry types, name: inquiryTypes, widget: list, hint: "Choices in the form's \"I'm interested in\" dropdown." }
           - { label: Message after sending, name: thanksMessage, widget: text }
+          - { label: Contact form key (Web3Forms), name: formAccessKey, widget: string, required: false, hint: "Get a free key at web3forms.com by entering the email address that should receive messages, then paste it here. If empty, the page shows your email address instead of the form." }
 
   - name: settings
     label: Site Settings

@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { getContact } from '../lib/content';
+import { getContact, getSettings } from '../lib/content';
 
 const c = await getContact();
+const s = await getSettings();
 const paragraphs = c.bio.split(/\n\s*\n/);
 ---
 
@@ -27,34 +28,48 @@ const paragraphs = c.bio.split(/\n\s*\n/);
   <section class="section form-wrap" id="inquire">
     <div class="narrow">
       <h2 class="section-title">{c.formHeading}</h2>
-      <!-- Netlify detects this form automatically when the site is deployed and emails you each submission. -->
-      <form name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
-        <input type="hidden" name="form-name" value="contact" />
-        <p class="visually-hidden">
-          <label>Leave this empty: <input name="company" tabindex="-1" autocomplete="off" /></label>
-        </p>
-        <div class="row">
-          <label>Name<input name="name" autocomplete="name" required /></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-        </div>
-        <div class="row">
-          <label>
-            I'm interested in
-            <select name="inquiry" required>
-              <option value="" disabled selected>Choose one</option>
-              {c.inquiryTypes.map((t) => <option>{t}</option>)}
-            </select>
-          </label>
-          <label>Event or session date <small>(optional)</small><input type="date" name="date" /></label>
-        </div>
-        <label>Message<textarea name="message" rows="6" required></textarea></label>
-        <button class="btn" type="submit">Send message</button>
-      </form>
+      {
+        c.formAccessKey ? (
+          <form method="POST" action="https://api.web3forms.com/submit" data-contact-form>
+            <!-- Web3Forms emails each message to you. Your access key is set under Pages → About & Contact in /admin. -->
+            <input type="hidden" name="access_key" value={c.formAccessKey} />
+            <input type="hidden" name="subject" value={`New inquiry from ${s.siteName}`} />
+            <input type="hidden" name="from_name" value={s.siteName} />
+            <input type="hidden" name="redirect" value={new URL('/thanks/', Astro.site).href} data-redirect />
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+            <div class="row">
+              <label>Name<input name="name" autocomplete="name" required /></label>
+              <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+            </div>
+            <div class="row">
+              <label>
+                I'm interested in
+                <select name="inquiry" required>
+                  <option value="" disabled selected>Choose one</option>
+                  {c.inquiryTypes.map((t) => <option>{t}</option>)}
+                </select>
+              </label>
+              <label>Event or session date <small>(optional)</small><input type="date" name="date" /></label>
+            </div>
+            <label>Message<textarea name="message" rows="6" required></textarea></label>
+            <button class="btn" type="submit">Send message</button>
+          </form>
+        ) : (
+          <p class="no-form">
+            The contact form isn't switched on yet.{' '}
+            {c.email && <>Email me at <a href={`mailto:${c.email}`}>{c.email}</a>.</>}
+          </p>
+        )
+      }
     </div>
   </section>
 </Base>
 
 <script>
+  // Send visitors back to this same site's thank-you page after the form is sent.
+  const redirect = document.querySelector<HTMLInputElement>('[data-redirect]');
+  if (redirect) redirect.value = `${location.origin}/thanks/`;
+
   // Pre-select the service when arriving from an "Inquire" button (e.g. /contact/?type=Wedding).
   const type = new URLSearchParams(location.search).get('type');
   const select = document.querySelector<HTMLSelectElement>('select[name="inquiry"]');
@@ -122,6 +137,8 @@ const paragraphs = c.bio.split(/\n\s*\n/);
   select:focus,
   textarea:focus { outline: none; border-color: var(--accent); }
   form .btn { justify-self: center; margin-top: 0.5rem; }
+  .no-form { text-align: center; color: var(--muted); }
+  .no-form a { color: var(--text); }
 
   @media (max-width: 860px) {
     .about, .row { grid-template-columns: 1fr; }

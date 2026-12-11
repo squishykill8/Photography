@@ -4,6 +4,7 @@ A fast, free-to-host photography site with a Squarespace-style admin panel.
 
 - **Home**: full-screen banner and large previews of each gallery
 - **Galleries**: Landscape, Interior, Portrait, Wedding (add more from the admin panel), each with a fullscreen photo viewer
+- **Services & Pricing**: packages, prices and add-ons for each service
 - **Contact**: your photo, bio, and a form that emails you
 - **Look & feel**: light or dark theme, accent color, and fonts, all set in the admin panel. Visitors can also switch light/dark.
 
@@ -11,56 +12,34 @@ Photos are resized and compressed automatically, so you can upload full-size JPE
 
 ---
 
-## Part 1: Put it online (one time, about 20 minutes, free)
+## Part 1: How it's hosted (all free)
 
-### 1. Put the project on GitHub
-1. Create a free account at https://github.com if you don't have one.
-2. Click **New repository**, name it something like `photography-site`, and leave it **empty** (no README).
-3. In Terminal, in this folder, run (replace the URL with your new repo's):
-   ```bash
-   git add -A
-   git commit -m "Initial site"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/photography-site.git
-   git push -u origin main
-   ```
+| Piece | Service | What it does |
+|---|---|---|
+| Code, text and photos | **GitHub** (`squishykill8/Photography`) | Every change, including saves from `/admin`, is stored here |
+| The website | **Cloudflare Pages** (`dzung-photography.pages.dev`) | Rebuilds and publishes the site after every change on GitHub (500 builds a month free) |
+| "Login with GitHub" for `/admin` | **Cloudflare Worker** (`auth-worker/`) | Small sign-in helper; only allows this site |
+| Contact form emails | **Web3Forms** | Emails you each message (250 a month free) |
 
-### 2. Tell the admin panel which repo to use
-Open `public/admin/config.yml` and change:
-```yaml
-repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME
-```
-Commit and push that change.
+### If you ever need to set it up again
+1. **Cloudflare Pages:** Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Import an existing Git repository** → pick the GitHub repo.
+   Framework preset **Astro**, build command `npm run build`, output folder `dist`.
+2. **Sign-in helper:** in this folder run `npx wrangler login`, then
+   `npx wrangler deploy --config auth-worker/wrangler.toml` and
+   `npx wrangler secret put GITHUB_CLIENT_SECRET --config auth-worker/wrangler.toml`.
+   Its address (now `https://dzung-photography-admin-login.dzungphotography.workers.dev`) goes in `public/admin/config.yml` as `base_url`.
+3. **GitHub OAuth app** (github.com/settings/developers → OAuth Apps): set the
+   **Authorization callback URL** to the helper's address followed by `/callback`.
+4. **Contact form:** get a free key at https://web3forms.com with the email that should receive messages,
+   then paste it in `/admin` → **Pages → About & Contact page → Contact form key**.
 
-### 3. Host it on Netlify
-1. Sign up at https://app.netlify.com with your GitHub account.
-2. Choose **Add new site → Import an existing project → GitHub**, then pick your repo.
-   The build settings are read from `netlify.toml` automatically. Click **Deploy**.
-3. You'll get an address like `something.netlify.app`. Rename it under **Site configuration → Change site name**.
-4. Put that address in `astro.config.mjs` (`site:`) and in `public/admin/config.yml` (`site_url`, `display_url`).
-
-### 4. Turn on contact-form emails
-1. In Netlify, open **Forms** and enable form detection, then redeploy (**Deploys → Trigger deploy**).
-2. Go to **Site configuration → Notifications → Emails and webhooks → Form submission notifications**.
-   Add a notification that emails you for the `contact` form.
-
-Netlify's free plan includes 100 form submissions a month, with spam filtering.
-
-### 5. Let yourself log in to the admin panel
-1. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**
-   - Homepage URL: your Netlify address
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
-   - Copy the **Client ID**, then generate and copy a **Client Secret**.
-2. On Netlify: **Site configuration → Access & security → OAuth → Install provider → GitHub**. Paste both values.
-3. Go to `https://your-site.netlify.app/admin/` and click **Login with GitHub**.
-
-Only people with write access to your GitHub repo can edit the site.
+Only people with write access to the GitHub repo can sign in to `/admin`.
 
 ---
 
 ## Part 2: Everyday editing (in the browser)
 
-Go to **your-site.netlify.app/admin/**.
+Go to **dzung-photography.pages.dev/admin/**.
 
 | I want to… | Where |
 |---|---|
@@ -69,6 +48,7 @@ Go to **your-site.netlify.app/admin/**.
 | Add a new category (e.g. "Events") | **Galleries** → **New Gallery**. It appears in the menu automatically |
 | Change the banner or headline | **Pages → Home page** |
 | Edit your bio, headshot, email, or form choices | **Pages → About & Contact page** |
+| Change packages, prices, or add-ons | **Pages → Services & Pricing page** |
 | Switch light/dark, accent color, or fonts | **Site Settings** |
 
 Click **Publish → Publish now**. The site rebuilds and is live in about a minute.
@@ -76,15 +56,16 @@ Click **Publish → Publish now**. The site rebuilds and is live in about a minu
 **Tips**
 - Upload JPEGs straight from Lightroom (around 2500–4000px on the long edge is plenty).
 - Fill in the **Description (alt text)** fields. They help with Google and accessibility.
-- Once your real photos are in, delete the `sample-…jpg` files in **Media**.
+- Once your real photos are in, delete the `sample-…jpg` files in **Assets** (remove them from any gallery or page first).
 
 ---
 
 ## Moving from Squarespace
 1. Download your original photos (from Lightroom or your archive, which are better quality than images saved off Squarespace).
 2. Copy your bio and contact details into **Pages → About & Contact page**.
-3. When you're ready to use a custom domain: Netlify → **Domain management → Add a domain**.
-   If your domain is registered through Squarespace, you can either point its DNS at Netlify or transfer it to a cheaper registrar.
+3. When you're ready to use a custom domain: Cloudflare dashboard → your Pages project → **Custom domains**.
+   If your domain is registered through Squarespace, you can transfer it to Cloudflare (at cost) or point its DNS at Cloudflare.
+   Then add the domain to `ALLOWED_DOMAINS` in `auth-worker/wrangler.toml` and redeploy the sign-in helper.
 
 ---
 

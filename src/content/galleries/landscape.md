@@ -1,16 +1,17 @@
 ---
-title: Landscape
+title: Landscapes
 order: 5
 showOnHome: true
-cover: "@uploads/dsc_0137-hdr-2.jpg"
+cover: '@uploads/dsc_0137-hdr-2.jpg'
 coverAlt: Landscape cover photo
 photos:
-  - "@uploads/dsc_1796-2.jpg"
-  - "@uploads/dji_0503.jpg"
-  - "@uploads/dsc_2178.jpg"
-  - "@uploads/dsc_4258.jpg"
-  - "@uploads/img_20181104_160313.jpg"
-  - "@uploads/dsc_4258.jpg"
+  - '@uploads/dsc_1796-2.jpg'
+  - '@uploads/dji_0503.jpg'
+  - '@uploads/dsc_2178.jpg'
+  - '@uploads/dsc_4258.jpg'
+  - '@uploads/img_20181104_160313.jpg'
+  - '@uploads/dsc_4258.jpg'
+  - '@uploads/dji_0147.jpg'
 photoDetails: []
 ---
 

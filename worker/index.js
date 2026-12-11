@@ -9,7 +9,10 @@ const SERVE_HOSTS = new Set([MAIN_HOST, 'localhost', '127.0.0.1']);
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!SERVE_HOSTS.has(url.hostname)) {
+    // The admin panel also works on the workers.dev address (handy while a new domain is
+    // still reaching every network). Everything else moves to the main address.
+    const isAdmin = url.pathname === '/admin' || url.pathname.startsWith('/admin/');
+    if (!SERVE_HOSTS.has(url.hostname) && !isAdmin) {
       url.hostname = MAIN_HOST;
       url.protocol = 'https:';
       url.port = '';

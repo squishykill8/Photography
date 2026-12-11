@@ -15,18 +15,32 @@ const inquireHref = (type?: string) => `/contact/${type ? `?type=${encodeURIComp
     <p class="eyebrow">Services</p>
     <h1>{s.heading}</h1>
     {s.intro && <p class="lead">{s.intro}</p>}
-    {
-      sections.length > 1 && (
-        <nav class="jump" aria-label="Services">
-          {sections.map((c) => <a href={`#${c.id}`}>{c.title}</a>)}
-        </nav>
-      )
-    }
   </header>
 
   {
+    sections.length > 1 && (
+      <div class="tabs-wrap">
+        <div class="tabs container" role="tablist" aria-label="Services" data-tabs>
+          {sections.map((c, i) => (
+            <a
+              href={`#${c.id}`}
+              role="tab"
+              id={`tab-${c.id}`}
+              aria-controls={c.id}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-tab={c.id}
+            >
+              {c.title}
+            </a>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {
     sections.map((c) => (
-      <section id={c.id} class="service">
+      <section id={c.id} class="service" role="tabpanel" aria-labelledby={`tab-${c.id}`} data-panel>
         <div class="container">
           <div class="service-head">
             {c.cover && (
@@ -91,18 +105,34 @@ const inquireHref = (type?: string) => `/contact/${type ? `?type=${encodeURIComp
 <style>
   .intro { text-align: center; padding-block: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 3vw, 2.5rem); }
   .lead { color: var(--muted); font-size: 1.05rem; }
-  .jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; margin-top: 2rem; }
-  .jump a {
-    font-size: 0.75rem;
+
+  /* Weddings / Portraits / Interiors tab bar. It sticks below the menu while scrolling. */
+  .tabs-wrap {
+    position: sticky;
+    top: 76px;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs { display: flex; justify-content: center; gap: clamp(0.5rem, 4vw, 3rem); overflow-x: auto; }
+  .tabs a {
+    padding: 1.1rem 0.25rem 1rem;
+    font-size: 0.8rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     text-decoration: none;
-    padding-bottom: 0.2rem;
-    border-bottom: 1px solid var(--accent);
+    white-space: nowrap;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
   }
+  .tabs a:hover { color: var(--text); }
+  .tabs a[aria-selected='true'] { color: var(--text); border-color: var(--accent); }
+  /* With the tabs working, only the chosen service is shown. */
+  .tabbed [data-panel][hidden] { display: none; }
 
-  .service { padding-block: clamp(3rem, 7vw, 5rem); scroll-margin-top: 60px; }
-  .service:nth-of-type(even) { background: var(--bg-alt); }
+  .service { padding-block: clamp(3rem, 7vw, 5rem); scroll-margin-top: 140px; }
   .service-head {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -125,7 +155,8 @@ const inquireHref = (type?: string) => `/contact/${type ? `?type=${encodeURIComp
 
   .packages {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 360px));
+    justify-content: center;
     gap: clamp(1rem, 2vw, 1.5rem);
     align-items: stretch;
   }
@@ -138,7 +169,7 @@ const inquireHref = (type?: string) => `/contact/${type ? `?type=${encodeURIComp
     border: 1px solid var(--line);
     text-align: center;
   }
-  .service:nth-of-type(odd) .package { background: var(--bg-alt); border-color: transparent; }
+  .package { background: var(--bg-alt); border-color: transparent; }
   .package.highlight { border: 1px solid var(--accent) !important; }
   .badge {
     position: absolute;
@@ -196,5 +227,58 @@ const inquireHref = (type?: string) => `/contact/${type ? `?type=${encodeURIComp
 
   @media (max-width: 860px) {
     .service-head { grid-template-columns: 1fr; }
+    .tabs-wrap { top: 76px; }
+  }
+  @media (max-width: 520px) {
+    .tabs { gap: 1.25rem; justify-content: space-around; }
+    .tabs a { font-size: 0.72rem; letter-spacing: 0.14em; padding-inline: 0; }
   }
 </style>
+
+<script>
+  // Tabs: show one service at a time. The address (#weddings, #portraits, ...) picks the tab,
+  // so links like "Packages & pricing" on a gallery page open the right one.
+  const bar = document.querySelector<HTMLElement>('[data-tabs]');
+  if (bar) {
+    const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+    const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+    document.querySelector('main')?.classList.add('tabbed');
+
+    const select = (id: string, focus = false) => {
+      const tab = tabs.find((t) => t.dataset.tab === id) ?? tabs[0];
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p) => (p.hidden = p.id !== tab.dataset.tab));
+      if (focus) tab.focus();
+      return tab;
+    };
+
+    const fromHash = () => select(location.hash.slice(1));
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+
+    bar.addEventListener('click', (e) => {
+      const tab = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-tab]');
+      if (!tab) return;
+      e.preventDefault();
+      select(tab.dataset.tab!);
+      history.replaceState(null, '', `#${tab.dataset.tab}`);
+      // Keep the tab bar in view without jumping past it.
+      const top = bar.parentElement!.getBoundingClientRect().top + window.scrollY - 76;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+    });
+
+    bar.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLAnchorElement);
+      if (i < 0) return;
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      const tab = select(tabs[(next + tabs.length) % tabs.length].dataset.tab!, true);
+      history.replaceState(null, '', `#${tab.dataset.tab}`);
+    });
+  }
+</script>

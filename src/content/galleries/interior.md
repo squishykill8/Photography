@@ -1,5 +1,5 @@
 ---
-title: Interior
+title: Interiors
 order: 3
 showOnHome: true
 cover: '@uploads/dz2_2506.jpg'

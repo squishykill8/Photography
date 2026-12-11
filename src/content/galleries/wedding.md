@@ -1,5 +1,5 @@
 ---
-title: Wedding
+title: Weddings
 order: 1
 showOnHome: true
 cover: '@uploads/untitled-2901.jpg'

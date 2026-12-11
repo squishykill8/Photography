@@ -1,0 +1,13 @@
+// Cloudflare settings for the website itself (the "photography" Worker).
+// Cloudflare runs `npm run build`, then `npx wrangler deploy`, which uploads the dist/ folder.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "photography",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // /landscape and /landscape/ both work; unknown pages show the site's 404 page.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

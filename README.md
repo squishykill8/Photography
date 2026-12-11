@@ -17,13 +17,13 @@ Photos are resized and compressed automatically, so you can upload full-size JPE
 | Piece | Service | What it does |
 |---|---|---|
 | Code, text and photos | **GitHub** (`squishykill8/Photography`) | Every change, including saves from `/admin`, is stored here |
-| The website | **Cloudflare Pages** (`dzung-photography.pages.dev`) | Rebuilds and publishes the site after every change on GitHub (500 builds a month free) |
+| The website | **Cloudflare Workers** (`photography.dzungphotography.workers.dev`) | Rebuilds and publishes the site after every change on GitHub (free) |
 | "Login with GitHub" for `/admin` | **Cloudflare Worker** (`auth-worker/`) | Small sign-in helper; only allows this site |
 | Contact form emails | **Web3Forms** | Emails you each message (250 a month free) |
 
 ### If you ever need to set it up again
-1. **Cloudflare Pages:** Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Import an existing Git repository** → pick the GitHub repo.
-   Framework preset **Astro**, build command `npm run build`, output folder `dist`.
+1. **Website:** Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** → pick the GitHub repo.
+   Name it `photography` (it must match `name` in `wrangler.jsonc`), build command `npm run build`, deploy command `npx wrangler deploy`.
 2. **Sign-in helper:** in this folder run `npx wrangler login`, then
    `npx wrangler deploy --config auth-worker/wrangler.toml` and
    `npx wrangler secret put GITHUB_CLIENT_SECRET --config auth-worker/wrangler.toml`.
@@ -39,7 +39,7 @@ Only people with write access to the GitHub repo can sign in to `/admin`.
 
 ## Part 2: Everyday editing (in the browser)
 
-Go to **dzung-photography.pages.dev/admin/**.
+Go to **photography.dzungphotography.workers.dev/admin/**.
 
 | I want to… | Where |
 |---|---|
@@ -63,7 +63,7 @@ Click **Publish → Publish now**. The site rebuilds and is live in about a minu
 ## Moving from Squarespace
 1. Download your original photos (from Lightroom or your archive, which are better quality than images saved off Squarespace).
 2. Copy your bio and contact details into **Pages → About & Contact page**.
-3. When you're ready to use a custom domain: Cloudflare dashboard → your Pages project → **Custom domains**.
+3. When you're ready to use a custom domain: Cloudflare dashboard → **Workers & Pages** → **photography** → **Settings** → **Domains & Routes**.
    If your domain is registered through Squarespace, you can transfer it to Cloudflare (at cost) or point its DNS at Cloudflare.
    Then add the domain to `ALLOWED_DOMAINS` in `auth-worker/wrangler.toml` and redeploy the sign-in helper.
 

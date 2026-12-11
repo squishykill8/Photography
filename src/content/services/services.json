@@ -107,7 +107,7 @@
       "packages": [
         {
           "name": "Interior Session",
-          "price": "$900",
+          "price": "350",
           "priceNote": "",
           "description": "Styled interior photography for designers, realtors, and hospitality.",
           "includes": [
@@ -116,7 +116,7 @@
             "Commercial usage license",
             "Styling assistance"
           ],
-          "highlight": false
+          "highlight": true
         }
       ],
       "addOns": []

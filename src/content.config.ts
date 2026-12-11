@@ -25,8 +25,10 @@ const home = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/home' }),
   schema: ({ image }) =>
     z.object({
-      bannerImage: image(),
+      // Banner slideshow photos, in order. The first one also shows when sharing the site.
+      bannerImages: z.array(image()).min(1),
       bannerAlt: z.string().default(''),
+      slideSeconds: z.number().min(2).max(30).default(6),
       headline: z.string(),
       subheadline: z.string().optional(),
       buttonText: z.string().optional(),

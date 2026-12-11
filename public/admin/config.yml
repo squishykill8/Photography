@@ -66,8 +66,14 @@ collections:
         label: Home page
         file: src/content/home/home.json
         fields:
-          - { label: Banner photo, name: bannerImage, widget: image }
-          - { label: Banner photo description, name: bannerAlt, widget: string, required: false }
+          - label: Banner slideshow photos
+            name: bannerImages
+            widget: image
+            multiple: true
+            min: 1
+            hint: "Select or drag in several photos, then drag to reorder. They play in this order. Wide (landscape-shaped) photos look best."
+          - { label: Banner description, name: bannerAlt, widget: string, required: false, hint: "Describes the slideshow for screen readers and search engines." }
+          - { label: Seconds per slide, name: slideSeconds, widget: number, value_type: int, min: 2, max: 30, default: 6 }
           - { label: Headline, name: headline, widget: string }
           - { label: Sub-headline, name: subheadline, widget: string, required: false }
           - { label: Banner button text, name: buttonText, widget: string, required: false, hint: "Leave empty to hide the button." }

@@ -1,12 +1,12 @@
 {
   "bannerImages": [
-    "@uploads/dsc_0137-hdr-2.jpg",
     "@uploads/untitled-2881.jpg",
+    "@uploads/dji_0503.jpg",
     "@uploads/dz2_2506.jpg",
     "@uploads/gianninaandrew-72.jpg"
   ],
   "bannerAlt": "Photography by Dzung: landscapes, weddings, interiors and portraits",
-  "slideSeconds": 6,
+  "slideSeconds": 10,
   "headline": "Light, place & people",
   "subheadline": "Photography for the moments and spaces that matter.",
   "buttonText": "View the portfolio",

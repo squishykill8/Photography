@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import GalleryGrid from '../components/GalleryGrid.astro';
-import { getGalleries, getHome, getSettings, withDetails } from '../lib/content';
+import { getGalleries, getHome, getSettings } from '../lib/content';
 
 const home = await getHome();
 const s = await getSettings();
@@ -52,15 +51,6 @@ const galleries = (await getGalleries()).filter((g) => g.data.showOnHome);
       }
     </div>
   </section>
-
-  {
-    home.featured.length > 0 && (
-      <section class="section container">
-        <h2 class="section-title">{home.featuredHeading}</h2>
-        <GalleryGrid photos={withDetails(home.featured, [], 'Featured photograph')} rowHeight={380} id="featured" />
-      </section>
-    )
-  }
 </Base>
 
 <style>

@@ -70,13 +70,6 @@ collections:
           - { label: Sub-headline, name: subheadline, widget: string, required: false }
           - { label: Banner button text, name: buttonText, widget: string, required: false, hint: "Leave empty to hide the button." }
           - { label: Portfolio section heading, name: galleriesHeading, widget: string, default: Portfolio }
-          - { label: Featured section heading, name: featuredHeading, widget: string, default: Selected Work }
-          - label: Featured photos
-            name: featured
-            widget: image
-            multiple: true
-            required: false
-            hint: "A hand-picked set of your best work, shown below the galleries. Select several at once, then drag to reorder."
 
       - name: contact
         label: About & Contact page

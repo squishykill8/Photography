@@ -31,8 +31,6 @@ const home = defineCollection({
       subheadline: z.string().optional(),
       buttonText: z.string().optional(),
       galleriesHeading: z.string().default('Portfolio'),
-      featuredHeading: z.string().default('Selected Work'),
-      featured: z.array(image()).default([]),
     }),
 });
 

@@ -2,7 +2,7 @@
 
 A fast, free-to-host photography site with a Squarespace-style admin panel.
 
-- **Home**: full-screen banner, large previews of each gallery, and a "Selected Work" grid
+- **Home**: full-screen banner and large previews of each gallery
 - **Galleries**: Landscape, Interior, Portrait, Wedding (add more from the admin panel), each with a fullscreen photo viewer
 - **Contact**: your photo, bio, and a form that emails you
 - **Look & feel**: light or dark theme, accent color, and fonts, all set in the admin panel. Visitors can also switch light/dark.
@@ -67,7 +67,7 @@ Go to **your-site.netlify.app/admin/**.
 | Add photos to a gallery or reorder them | **Galleries** → pick one → **Photos**: select or drag in many photos at once, then drag the handles to reorder |
 | Add a caption to one photo | Same gallery → **Photo descriptions & captions** → add an item and pick that photo |
 | Add a new category (e.g. "Events") | **Galleries** → **New Gallery**. It appears in the menu automatically |
-| Change the banner, headline, or featured photos | **Pages → Home page** |
+| Change the banner or headline | **Pages → Home page** |
 | Edit your bio, headshot, email, or form choices | **Pages → About & Contact page** |
 | Switch light/dark, accent color, or fonts | **Site Settings** |
 

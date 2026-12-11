@@ -4,14 +4,5 @@
   "headline": "Light, place & people",
   "subheadline": "Photography for the moments and spaces that matter.",
   "buttonText": "View the portfolio",
-  "galleriesHeading": "Portfolio",
-  "featuredHeading": "Selected Work",
-  "featured": [
-    "@uploads/sample-landscape-1.jpg",
-    "@uploads/sample-wedding-2.jpg",
-    "@uploads/sample-interior-1.jpg",
-    "@uploads/sample-portrait-2.jpg",
-    "@uploads/sample-landscape-3.jpg",
-    "@uploads/sample-wedding-4.jpg"
-  ]
+  "galleriesHeading": "Portfolio"
 }

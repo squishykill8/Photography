@@ -2,7 +2,7 @@
 title: Wedding
 order: 1
 showOnHome: true
-cover: '@uploads/untitled-2881.jpg'
+cover: '@uploads/untitled-2901.jpg'
 coverAlt: Wedding cover photo
 photos:
   - '@uploads/untitled-1131.jpg'

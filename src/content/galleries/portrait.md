@@ -1,5 +1,5 @@
 ---
-title: Portrait & Family
+title: Portraits
 order: 2
 showOnHome: true
 cover: '@uploads/gianninaandrew-72.jpg'

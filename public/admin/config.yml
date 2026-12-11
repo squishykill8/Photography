@@ -8,8 +8,8 @@ backend:
   # "Login with GitHub" helper running on Cloudflare (see auth-worker/ and the README).
   base_url: https://dzung-photography-admin-login.dzungphotography.workers.dev
 
-site_url: https://photography.dzungphotography.workers.dev
-display_url: https://photography.dzungphotography.workers.dev
+site_url: https://www.dzungphotography.com
+display_url: https://www.dzungphotography.com
 logo_url: /favicon.svg
 
 # Where uploaded photos are stored. They're saved as "@uploads/name.jpg", which the

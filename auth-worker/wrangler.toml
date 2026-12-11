@@ -10,4 +10,4 @@ workers_dev = true
 #   npx wrangler secret put GITHUB_CLIENT_SECRET --config auth-worker/wrangler.toml
 GITHUB_CLIENT_ID = "Ov23liVq1inW8yGxnZn8"
 # Sites allowed to use this sign-in. Add your own domain here if you get one.
-ALLOWED_DOMAINS = "photography.dzungphotography.workers.dev, localhost"
+ALLOWED_DOMAINS = "www.dzungphotography.com, dzungphotography.com, photography.dzungphotography.workers.dev, localhost"

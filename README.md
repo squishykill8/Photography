@@ -17,7 +17,8 @@ Photos are resized and compressed automatically, so you can upload full-size JPE
 | Piece | Service | What it does |
 |---|---|---|
 | Code, text and photos | **GitHub** (`squishykill8/Photography`) | Every change, including saves from `/admin`, is stored here |
-| The website | **Cloudflare Workers** (`photography.dzungphotography.workers.dev`) | Rebuilds and publishes the site after every change on GitHub (free) |
+| The website | **Cloudflare Workers** (`www.dzungphotography.com`) | Rebuilds and publishes the site after every change on GitHub (free). Other addresses redirect to www |
+| The domain | **Cloudflare Registrar** (`dzungphotography.com`) | Set up in `wrangler.jsonc` under `routes`; renew it yearly in Cloudflare |
 | "Login with GitHub" for `/admin` | **Cloudflare Worker** (`auth-worker/`) | Small sign-in helper; only allows this site |
 | Contact form emails | **Web3Forms** | Emails you each message (250 a month free) |
 
@@ -39,7 +40,7 @@ Only people with write access to the GitHub repo can sign in to `/admin`.
 
 ## Part 2: Everyday editing (in the browser)
 
-Go to **photography.dzungphotography.workers.dev/admin/**.
+Go to **www.dzungphotography.com/admin/**.
 
 | I want to… | Where |
 |---|---|
@@ -63,9 +64,9 @@ Click **Publish → Publish now**. The site rebuilds and is live in about a minu
 ## Moving from Squarespace
 1. Download your original photos (from Lightroom or your archive, which are better quality than images saved off Squarespace).
 2. Copy your bio and contact details into **Pages → About & Contact page**.
-3. When you're ready to use a custom domain: Cloudflare dashboard → **Workers & Pages** → **photography** → **Settings** → **Domains & Routes**.
-   If your domain is registered through Squarespace, you can transfer it to Cloudflare (at cost) or point its DNS at Cloudflare.
-   Then add the domain to `ALLOWED_DOMAINS` in `auth-worker/wrangler.toml` and redeploy the sign-in helper.
+3. The site uses `www.dzungphotography.com`. To change domains, update `routes` and `MAIN_HOST` (in `wrangler.jsonc` and `worker/index.js`),
+   `site` in `astro.config.mjs`, `site_url` in `public/admin/config.yml`, and `ALLOWED_DOMAINS` in `auth-worker/wrangler.toml`
+   (then redeploy the sign-in helper).
 
 ---
 

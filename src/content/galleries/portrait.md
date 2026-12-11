@@ -1,6 +1,6 @@
 ---
 title: Portrait
-order: 3
+order: 2
 showOnHome: true
 cover: '@uploads/gianninaandrew-72.jpg'
 coverAlt: Portrait cover photo

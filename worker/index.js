@@ -11,7 +11,7 @@ export default {
     const url = new URL(request.url);
     // The admin panel also works on the workers.dev address (handy while a new domain is
     // still reaching every network). Everything else moves to the main address.
-    const isAdmin = url.pathname === '/admin' || url.pathname.startsWith('/admin/');
+    const isAdmin = url.pathname === '/admin' || url.pathname.startsWith('/admin/') || url.pathname === '/favicon.svg';
     if (!SERVE_HOSTS.has(url.hostname) && !isAdmin) {
       url.hostname = MAIN_HOST;
       url.protocol = 'https:';

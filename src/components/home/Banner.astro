@@ -1,0 +1,213 @@
+---
+// Full-screen slideshow at the top of the home page (photos and text from Pages → Home page).
+import { Image } from 'astro:assets';
+import { getHome, getSettings } from '../../lib/content';
+
+const home = await getHome();
+const s = await getSettings();
+const slides = home.bannerImages;
+---
+
+<section
+  class="banner"
+  aria-roledescription="carousel"
+  aria-label={home.bannerAlt || 'Featured photos'}
+  data-slideshow
+  data-interval={home.slideSeconds * 1000}
+>
+  {
+    slides.map((src, i) => (
+      <Image
+        src={src}
+        alt={i === 0 ? home.bannerAlt : ''}
+        widths={[800, 1400, 2000, 2800]}
+        sizes="100vw"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'auto'}
+        layout="none"
+        class:list={['banner-img', { active: i === 0 }]}
+        data-slide
+        aria-hidden={i === 0 ? undefined : 'true'}
+      />
+    ))
+  }
+  <div class="banner-text">
+    {s.tagline && <p class="eyebrow">{s.tagline}</p>}
+    <h1>{home.headline}</h1>
+    {home.subheadline && <p class="sub">{home.subheadline}</p>}
+    {home.buttonText && <a class="btn" href="#portfolio">{home.buttonText}</a>}
+  </div>
+  {
+    slides.length > 1 && (
+      <>
+        <button class="arrow prev" type="button" aria-label="Previous photo" data-prev>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button class="arrow next" type="button" aria-label="Next photo" data-next>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <div class="dots">
+          {slides.map((_, i) => (
+            <button type="button" aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-dot />
+          ))}
+        </div>
+      </>
+    )
+  }
+</section>
+
+<style>
+
+  .banner {
+    position: relative;
+    height: 100svh;
+    min-height: 520px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #fff;
+    text-align: center;
+  }
+  .banner :global(.banner-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  /* The photo on screen fades in and slowly zooms out. */
+  .banner :global(.banner-img.active) { opacity: 1; animation: zoom 14s ease-out both; }
+  .banner::after { z-index: 0; pointer-events: none; }
+
+  .arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.18);
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.2s, background 0.2s;
+  }
+  .arrow:hover, .arrow:focus-visible { opacity: 1; background: rgba(0, 0, 0, 0.4); }
+  .arrow svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .prev { left: clamp(0.5rem, 2vw, 2rem); }
+  .next { right: clamp(0.5rem, 2vw, 2rem); }
+  .dots {
+    position: absolute;
+    bottom: clamp(1.25rem, 4vh, 2.5rem);
+    left: 50%;
+    translate: -50% 0;
+    z-index: 2;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .dots button {
+    width: 28px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .dots button::before {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.45);
+    transition: background 0.3s;
+  }
+  .dots button[aria-current='true']::before { background: #fff; }
+  @media (max-width: 760px) {
+    .arrow { width: 42px; height: 42px; top: auto; bottom: clamp(0.75rem, 3vh, 2rem); translate: none; }
+    .dots { bottom: calc(clamp(0.75rem, 3vh, 2rem) + 11px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .banner :global(.banner-img) { transition: none; }
+    .banner :global(.banner-img.active) { animation: none; }
+  }
+  .banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.4));
+  }
+  .banner-text { position: relative; z-index: 1; padding: 1.5rem; max-width: 900px; }
+  .banner-text .eyebrow { color: rgba(255, 255, 255, 0.85); }
+  .sub { font-size: clamp(1rem, 1.6vw, 1.2rem); margin: 0 auto 2rem; max-width: 36em; }
+  .banner .btn:hover { background: #fff; border-color: #fff; color: #111; }
+  @keyframes zoom { from { transform: scale(1.08); } }
+</style>
+
+<script>
+  // Banner slideshow: arrows, dots, swipe and keyboard, and it moves on by itself.
+  // It pauses while the tab is hidden, and for people who have asked their device for
+  // reduced motion.
+  const show = document.querySelector<HTMLElement>('[data-slideshow]');
+  const slides = show ? [...show.querySelectorAll<HTMLImageElement>('[data-slide]')] : [];
+  if (show && slides.length > 1) {
+    const dots = [...show.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const delay = Number(show.dataset.interval) || 6000;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let timer: number | undefined;
+
+    const go = (n: number) => {
+      const next = (n + slides.length) % slides.length;
+      if (next === current) return;
+      const img = slides[next];
+      img.loading = 'eager';
+      slides[current].classList.remove('active');
+      slides[current].setAttribute('aria-hidden', 'true');
+      img.classList.add('active');
+      img.removeAttribute('aria-hidden');
+      dots[current]?.removeAttribute('aria-current');
+      dots[next]?.setAttribute('aria-current', 'true');
+      current = next;
+      // Load the one after this so it's ready in time.
+      slides[(next + 1) % slides.length].loading = 'eager';
+    };
+
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (!still && !document.hidden) timer = window.setInterval(() => go(current + 1), delay);
+    };
+    // Any click restarts the countdown, so a photo you picked doesn't vanish at once.
+    const step = (n: number) => { go(n); start(); };
+
+    show.querySelector('[data-prev]')?.addEventListener('click', () => step(current - 1));
+    show.querySelector('[data-next]')?.addEventListener('click', () => step(current + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => step(i)));
+
+    show.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') step(current - 1);
+      if (e.key === 'ArrowRight') step(current + 1);
+    });
+
+    let x0: number | null = null;
+    show.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    show.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) step(dx < 0 ? current + 1 : current - 1);
+      x0 = null;
+    });
+
+    document.addEventListener('visibilitychange', start);
+    slides[1].loading = 'eager';
+    start();
+  }
+</script>

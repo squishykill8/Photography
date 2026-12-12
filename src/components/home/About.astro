@@ -1,0 +1,61 @@
+---
+// "Meet your photographer": your headshot and bio from the About & Contact page.
+import { Image } from 'astro:assets';
+import { getContact } from '../../lib/content';
+
+interface Props { eyebrow?: string; heading?: string; buttonText?: string }
+const { eyebrow, heading, buttonText } = Astro.props;
+const c = await getContact();
+const paragraphs = (c.bio ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+---
+
+<section class="about section">
+  <div class:list={['container', 'grid', { 'no-image': !c.headshot }]}>
+    {
+      c.headshot && (
+        <div class="portrait" data-reveal>
+          <Image src={c.headshot} alt={c.headshotAlt || 'Portrait of the photographer'} widths={[400, 700, 1000]} sizes="(max-width: 860px) 80vw, 35vw" layout="none" />
+        </div>
+      )
+    }
+    <div class="copy" data-reveal style="--delay: 150ms">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      {heading && <h2>{heading}</h2>}
+      {paragraphs.map((p) => <p>{p}</p>)}
+      {c.location && <p class="where">{c.location}</p>}
+      {buttonText && <a class="btn" href="/contact/">{buttonText}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--bg-alt); }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+    max-width: 1150px;
+  }
+  .grid.no-image { grid-template-columns: 1fr; max-width: 760px; text-align: center; }
+  .copy { order: -1; }
+  /* A thin accent-coloured frame offset from the portrait. */
+  .portrait { position: relative; isolation: isolate; margin: 0 1.5rem 1.5rem 0; }
+  .portrait::after {
+    content: '';
+    position: absolute;
+    inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+    border: 1px solid var(--accent);
+    z-index: -1;
+  }
+  .portrait :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  h2 { font-size: clamp(2.4rem, 5vw, 4rem); font-style: italic; font-weight: 300; line-height: 1.05; margin: 0.6rem 0 1.5rem; }
+  .copy p:not(.eyebrow) { color: var(--muted); margin: 0 0 1.1rem; max-width: 34em; }
+  .copy .where { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); }
+  .btn { margin-top: 0.75rem; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .copy { order: 0; }
+    .portrait { width: min(85%, 420px); margin-inline: auto; }
+  }
+</style>

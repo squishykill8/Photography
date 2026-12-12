@@ -77,7 +77,65 @@ collections:
           - { label: Headline, name: headline, widget: string }
           - { label: Sub-headline, name: subheadline, widget: string, required: false }
           - { label: Banner button text, name: buttonText, widget: string, required: false, hint: "Leave empty to hide the button." }
-          - { label: Portfolio section heading, name: galleriesHeading, widget: string, default: Portfolio }
+          - label: Sections
+            name: sections
+            label_singular: Section
+            widget: list
+            typeKey: type
+            collapsed: true
+            hint: "Everything below the banner. Use “Add Section” to choose a type, drag sections to reorder them, and remove any you don't want."
+            types:
+              - label: Intro (photo + text)
+                name: intro
+                widget: object
+                summary: "Intro — {{heading}}"
+                fields:
+                  - { label: Small heading above, name: eyebrow, widget: string, required: false }
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Text, name: text, widget: text, required: false, hint: "Leave a blank line between paragraphs." }
+                  - { label: Photo, name: image, widget: image, required: false, hint: "Tall (portrait-shaped) photos look best." }
+                  - { label: Photo description, name: imageAlt, widget: string, required: false }
+                  - { label: Photo side, name: imageSide, widget: select, options: [left, right], default: left }
+                  - { label: Button text, name: buttonText, widget: string, required: false, hint: "Leave empty to hide the button." }
+                  - { label: Button link, name: buttonLink, widget: string, required: false, hint: "For example /contact/#inquire or /services/" }
+              - label: Portfolio (gallery cards)
+                name: portfolio
+                widget: object
+                summary: "Portfolio — {{heading}}"
+                fields:
+                  - { label: Small heading above, name: eyebrow, widget: string, required: false }
+                  - { label: Heading, name: heading, widget: string, default: Portfolio }
+              - label: About me
+                name: about
+                widget: object
+                summary: "About me — {{heading}}"
+                hint: "Uses your photo and bio from the About & Contact page."
+                fields:
+                  - { label: Small heading above, name: eyebrow, widget: string, required: false }
+                  - { label: Heading, name: heading, widget: string, required: false }
+                  - { label: Button text, name: buttonText, widget: string, required: false, hint: "Links to the About & Contact page. Leave empty to hide." }
+              - label: Services showcase
+                name: services
+                widget: object
+                summary: "Services — {{heading}}"
+                hint: "Shows each service from the Services & Pricing page, with its gallery's cover photo."
+                fields:
+                  - { label: Small heading above, name: eyebrow, widget: string, required: false }
+                  - { label: Heading, name: heading, widget: string, required: false }
+                  - { label: Intro, name: intro, widget: text, required: false }
+                  - { label: Button text, name: buttonText, widget: string, required: false, default: "Packages & pricing" }
+              - label: Call to action (booking band)
+                name: cta
+                widget: object
+                summary: "Call to action — {{heading}}"
+                fields:
+                  - { label: Small heading above, name: eyebrow, widget: string, required: false }
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Text, name: text, widget: text, required: false }
+                  - { label: Button text, name: buttonText, widget: string, required: false }
+                  - { label: Button link, name: buttonLink, widget: string, required: false, default: "/contact/#inquire" }
+                  - { label: Background photo, name: image, widget: image, required: false, hint: "Optional. Wide photos work best; the text sits on top." }
+                  - { label: Photo description, name: imageAlt, widget: string, required: false }
 
       - name: services
         label: Services & Pricing page

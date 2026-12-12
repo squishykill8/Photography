@@ -84,3 +84,16 @@ h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Fade-in on scroll: anything marked data-reveal rises gently into view the first time it's
+   seen. Only applies once JavaScript is running, and never for reduced-motion users. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.2, 0.65, 0.25, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal].revealed { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

@@ -40,6 +40,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fonts}&display=swap`;
     <meta property="og:type" content="website" />
     {ogUrl && <meta property="og:image" content={ogUrl} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,5 +64,23 @@ const fontsHref = `https://fonts.googleapis.com/css2?${fonts}&display=swap`;
     <Header overlay={overlayHeader} />
     <main id="main"><slot /></main>
     <Footer />
+    <script>
+      // Reveal [data-reveal] elements as they scroll into view.
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (!('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('revealed'));
+      else {
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              e.target.classList.add('revealed');
+              seen.unobserve(e.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        items.forEach((el) => seen.observe(el));
+      }
+    </script>
   </body>
 </html>

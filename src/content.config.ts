@@ -32,7 +32,52 @@ const home = defineCollection({
       headline: z.string(),
       subheadline: z.string().optional(),
       buttonText: z.string().optional(),
-      galleriesHeading: z.string().default('Portfolio'),
+      // Everything below the banner: sections added, edited and reordered in the admin panel.
+      sections: z
+        .array(
+          z.discriminatedUnion('type', [
+            z.object({
+              type: z.literal('intro'),
+              eyebrow: z.string().optional(),
+              heading: z.string(),
+              text: z.string().optional(),
+              image: image().optional(),
+              imageAlt: z.string().default(''),
+              imageSide: z.enum(['left', 'right']).default('left'),
+              buttonText: z.string().optional(),
+              buttonLink: z.string().optional(),
+            }),
+            z.object({
+              type: z.literal('portfolio'),
+              eyebrow: z.string().optional(),
+              heading: z.string().default('Portfolio'),
+            }),
+            z.object({
+              type: z.literal('about'),
+              eyebrow: z.string().optional(),
+              heading: z.string().optional(),
+              buttonText: z.string().optional(),
+            }),
+            z.object({
+              type: z.literal('services'),
+              eyebrow: z.string().optional(),
+              heading: z.string().optional(),
+              intro: z.string().optional(),
+              buttonText: z.string().optional(),
+            }),
+            z.object({
+              type: z.literal('cta'),
+              eyebrow: z.string().optional(),
+              heading: z.string(),
+              text: z.string().optional(),
+              buttonText: z.string().optional(),
+              buttonLink: z.string().optional(),
+              image: image().optional(),
+              imageAlt: z.string().default(''),
+            }),
+          ]),
+        )
+        .default([{ type: 'portfolio', heading: 'Portfolio' }]),
     }),
 });
 

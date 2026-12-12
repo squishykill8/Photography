@@ -23,17 +23,17 @@
       "buttonLink": "/contact/#inquire"
     },
     {
-      "type": "about",
-      "eyebrow": "Meet your photographer",
-      "heading": "The person behind the camera",
-      "buttonText": "More about me"
-    },
-    {
       "type": "services",
       "eyebrow": "What I offer",
       "heading": "Services",
       "buttonText": "Packages & pricing",
       "intro": "Every session is tailored to you. Here's a quick look at what I do — see the full packages and pricing for details."
+    },
+    {
+      "type": "about",
+      "eyebrow": "Meet your photographer",
+      "heading": "The person behind the camera",
+      "buttonText": "More about me"
     },
     {
       "type": "cta",

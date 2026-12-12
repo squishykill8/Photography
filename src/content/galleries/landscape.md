@@ -3,7 +3,7 @@ title: Personal
 order: 5
 showOnHome: true
 cover: '@uploads/dsc_0137-hdr-2.jpg'
-coverAlt: Landscape cover photo
+coverAlt: Photos from all over the world
 photos:
   - '@uploads/dji_0503.jpg'
   - '@uploads/dsc_2178.jpg'

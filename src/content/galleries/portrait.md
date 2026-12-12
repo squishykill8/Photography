@@ -2,7 +2,7 @@
 title: Portraits
 order: 2
 showOnHome: true
-cover: '@uploads/gianninaandrew-72.jpg'
+cover: '@uploads/DZ2_2026.jpg'
 coverAlt: Family Portraits during every season in Maryland and Virginia
 photos:
   - '@uploads/C-9196.jpg'
@@ -11,7 +11,6 @@ photos:
   - '@uploads/W-25360.jpg'
   - '@uploads/gianninaandrew-59.jpg'
   - '@uploads/Y-29371.jpg'
-  - '@uploads/M-26203.jpg'
   - '@uploads/DZ2_3854.jpg'
   - '@uploads/DZ2_3820.jpg'
 photoDetails: []

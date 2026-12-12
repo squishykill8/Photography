@@ -14,6 +14,10 @@ photos:
   - '@uploads/WoodbineOptometry-4.jpg'
   - '@uploads/WoodbineOptometry-5.jpg'
   - '@uploads/WoodbineOptometry-20.jpg'
+  - '@uploads/DZ2_3692.jpg'
+  - '@uploads/DZ2_3628.jpg'
+  - '@uploads/DZ2_3424.jpg'
+  - '@uploads/DSC_0315.JPG'
 photoDetails: []
 ---
 

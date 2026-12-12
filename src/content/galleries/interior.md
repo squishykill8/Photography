@@ -4,7 +4,7 @@ order: 3
 showOnHome: true
 cover: '@uploads/dz2_2506.jpg'
 coverAlt: Commercial Photography in Maryland and Virginia
-ctaHeading: "Interested in an interior session?"
+ctaHeading: Interested in an commercial or real estate interior session?
 photos:
   - '@uploads/dz2_2515.jpg'
   - '@uploads/dz2_2524.jpg'

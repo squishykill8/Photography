@@ -23,4 +23,4 @@ photos:
 photoDetails: []
 ---
 
-Documentary-style wedding photography that tells the story of your day as it unfolds. Capturing big moments and the quiet ones in-between.
+Documentary-style wedding photography that tells the story of your day as it unfolds. Capturing big moments and the quiet ones in-between. Weddings and Elopements, from San Francisco to Maryland

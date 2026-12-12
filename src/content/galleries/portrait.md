@@ -17,4 +17,4 @@ photos:
 photoDetails: []
 ---
 
-Portraits for individuals, families, and professionals
+Portraits for individuals and families in Virginia and Maryland

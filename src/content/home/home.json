@@ -13,9 +13,9 @@
   "sections": [
     {
       "type": "intro",
-      "eyebrow": "Hello & welcome",
-      "heading": "Real moments, honestly told",
-      "text": "Great photos aren't only about perfect light and posing. They bring you back to how a day actually felt: the nervous laughs, the quiet glances, the people you love most in one place.\n\nI'll guide you when it helps and step back when it doesn't, so you can be present while I take care of the rest.",
+      "eyebrow": "Hello & Welcome",
+      "heading": "Real moments, captured with purpose",
+      "text": "Great photos aren't only about perfect light and posing. They bring you back to the moments and feelings. From nervous laughs to quiet glances, and the people you care about the most.\n\nI'll guide you when it helps and step back when it doesn't, so you can be present while I take care of the rest.",
       "image": "@uploads/dz2_2155.jpg",
       "imageAlt": "A bride and groom embracing in front of a historic yellow building",
       "imageSide": "left",
@@ -37,18 +37,18 @@
       "type": "services",
       "eyebrow": "What I offer",
       "heading": "Services",
-      "intro": "Every session is tailored to you. Here's a quick look at what I do — see the full packages and pricing for details.",
-      "buttonText": "Packages & pricing"
+      "buttonText": "Packages & pricing",
+      "intro": "Every session is tailored to you. Here's a quick look at what I do — see the full packages and pricing for details."
     },
     {
       "type": "cta",
       "eyebrow": "Now booking",
       "heading": "Let's create something you'll treasure",
       "text": "Tell me about your day, your family, or your space. I'll get back to you within two business days.",
-      "buttonText": "Book your date",
-      "buttonLink": "/contact/#inquire",
       "image": "@uploads/gianninaandrew-59.jpg",
-      "imageAlt": "A couple sitting together on marble steps in a park"
+      "imageAlt": "A couple sitting together on marble steps in a park",
+      "buttonText": "Book your date",
+      "buttonLink": "/contact/#inquire"
     }
   ]
 }

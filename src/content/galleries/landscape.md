@@ -19,4 +19,4 @@ photos:
 photoDetails: []
 ---
 
-Wide open places in changing light, from mountain ridges at first light to quiet coastlines at dusk. Prints are available on request.
+Collection of my favorite photos, from landscapes to street

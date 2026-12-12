@@ -17,4 +17,4 @@ photos:
 photoDetails: []
 ---
 
-Portraits for individuals, families, and professional headshots
+Portraits for individuals, families, and professionals

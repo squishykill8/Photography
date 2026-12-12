@@ -11,6 +11,8 @@ photos:
   - '@uploads/W-25360.jpg'
   - '@uploads/Y-29371.jpg'
   - '@uploads/M-26203.jpg'
+  - '@uploads/DZ2_3854.jpg'
+  - '@uploads/DZ2_3820.jpg'
 photoDetails: []
 ---
 

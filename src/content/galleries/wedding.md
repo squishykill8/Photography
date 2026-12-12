@@ -4,7 +4,7 @@ order: 1
 showOnHome: true
 cover: '@uploads/untitled-2901.jpg'
 coverAlt: Weddings from San Francisco to Maryland
-ctaHeading: "Interested in a wedding session?"
+ctaHeading: Book me as your wedding photography today!
 photos:
   - '@uploads/untitled-1131.jpg'
   - '@uploads/dz2_1261.jpg'

@@ -3,7 +3,7 @@ title: Portraits
 order: 2
 showOnHome: true
 cover: '@uploads/gianninaandrew-72.jpg'
-coverAlt: Portrait cover photo
+coverAlt: Family Portraits during every season in Maryland and Virginia
 photos:
   - '@uploads/C-9196.jpg'
   - '@uploads/Tang-25966.jpg'

@@ -4,6 +4,7 @@ order: 2
 showOnHome: true
 cover: '@uploads/DZ2_2026.jpg'
 coverAlt: Family Portraits during every season in Maryland and Virginia
+ctaHeading: "Interested in a portrait session?"
 photos:
   - '@uploads/C-9196.jpg'
   - '@uploads/Tang-25966.jpg'

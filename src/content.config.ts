@@ -90,6 +90,8 @@ const galleries = defineCollection({
       showOnHome: z.boolean().default(true),
       cover: image(),
       coverAlt: z.string().default(''),
+      // Heading above the buttons at the bottom of the gallery page (empty = no heading).
+      ctaHeading: z.string().optional(),
       // Photos in display order (picked and reordered together in the admin panel).
       photos: z.array(image()).default([]),
       // Optional descriptions and captions for individual photos.

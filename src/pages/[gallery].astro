@@ -36,7 +36,7 @@ const plain = g.body?.replace(/\s+/g, ' ').trim().slice(0, 160);
     }
   </section>
   <div class="cta narrow">
-    <h2>Interested in a {g.data.title.toLowerCase()} session?</h2>
+    {g.data.ctaHeading && <h2>{g.data.ctaHeading}</h2>}
     <div class="buttons">
       {service && <a class="btn" href={`/services/#${slugify(service.title)}`}>Packages &amp; pricing</a>}
       <a class="btn" href={contactHref}>Get in touch</a>

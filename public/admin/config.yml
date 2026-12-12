@@ -38,6 +38,7 @@ collections:
       - { label: Show on home page, name: showOnHome, widget: boolean, default: true }
       - { label: Cover photo, name: cover, widget: image, hint: "Used for the large preview on the home page." }
       - { label: Cover photo description, name: coverAlt, widget: string, required: false, hint: "Describe the photo for screen readers and search engines." }
+      - { label: Bottom-of-page heading, name: ctaHeading, widget: string, required: false, hint: "Shown above the Packages & pricing and Get in touch buttons at the end of the gallery, e.g. “Planning your wedding?”. Leave empty for no heading." }
       - label: Photos
         name: photos
         widget: image

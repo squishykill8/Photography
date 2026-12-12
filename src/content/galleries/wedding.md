@@ -3,7 +3,7 @@ title: Weddings
 order: 1
 showOnHome: true
 cover: '@uploads/untitled-2901.jpg'
-coverAlt: Wedding cover photo
+coverAlt: Weddings from San Francisco to Maryland
 photos:
   - '@uploads/untitled-1131.jpg'
   - '@uploads/dz2_1261.jpg'

@@ -21,4 +21,4 @@ photos:
 photoDetails: []
 ---
 
-Architectural and interior photography for designers, architects, and hospitality brands, with natural light and honest color.
+Architectural and interior photography for commercial business and real estate

@@ -17,4 +17,4 @@ photos:
 photoDetails: []
 ---
 
-Relaxed, natural portraits for individuals, families, and professional headshots, in studio or on location.
+Portraits for individuals, families, and professional headshots

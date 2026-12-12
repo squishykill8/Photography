@@ -5,10 +5,11 @@ showOnHome: true
 cover: '@uploads/gianninaandrew-72.jpg'
 coverAlt: Portrait cover photo
 photos:
-  - '@uploads/gianninaandrew-59.jpg'
   - '@uploads/C-9196.jpg'
+  - '@uploads/Tang-25966.jpg'
   - '@uploads/DZ2_2026.jpg'
   - '@uploads/W-25360.jpg'
+  - '@uploads/gianninaandrew-59.jpg'
   - '@uploads/Y-29371.jpg'
   - '@uploads/M-26203.jpg'
   - '@uploads/DZ2_3854.jpg'

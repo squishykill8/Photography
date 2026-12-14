@@ -56,18 +56,6 @@
       "intro": "Relaxed, natural portraits on location",
       "packages": [
         {
-          "name": "Headshots",
-          "price": "$250",
-          "priceNote": "",
-          "description": "Professional headshots for work and social profiles.",
-          "includes": [
-            "30-minute session",
-            "1 location",
-            "5 retouched photos"
-          ],
-          "highlight": false
-        },
-        {
           "name": "Portrait Session",
           "price": "$350",
           "priceNote": "",

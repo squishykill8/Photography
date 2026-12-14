@@ -23,44 +23,25 @@
         },
         {
           "name": "Classic",
-          "price": "$3,200",
+          "price": "$2,800",
           "priceNote": "starting at",
           "description": "Full coverage of the ceremony and reception.",
           "includes": [
             "Up to 8 hours of coverage",
-            "Engagement session",
+            "Engagement photography session",
             "Pre-wedding consultation: discuss as much as needed before your special day",
+            "Second Shooter for 6 hours",
             "High-resolution and carefully edited online gallery of 400+ photos",
             "Print release",
             "Delivery within 6 weeks"
           ],
           "highlight": true
-        },
-        {
-          "name": "Collection",
-          "price": "$4,800",
-          "priceNote": "starting at",
-          "description": "The complete story, with a second photographer.",
-          "includes": [
-            "Up to 10 hours of coverage",
-            "Pre-wedding consultation: discuss as much as needed before your special day",
-            "Second photographer",
-            "Engagement session",
-            "High-resolution and carefully edited online gallery of 600+ photos",
-            "Print release",
-            "Delivery within 6 weeks"
-          ],
-          "highlight": false
         }
       ],
       "addOns": [
         {
           "name": "Additional hour of coverage",
           "price": "$300"
-        },
-        {
-          "name": "Second photographer (per hour)",
-          "price": "$150"
         },
         {
           "name": "Rehearsal dinner coverage",
@@ -109,7 +90,7 @@
       "packages": [
         {
           "name": "Interior Session",
-          "price": "$350",
+          "price": "$300",
           "priceNote": "",
           "description": "Architectural and interior photography for commercial business and real estate",
           "includes": [
@@ -124,5 +105,5 @@
       "addOns": []
     }
   ],
-  "footnote": "Travel within 50 miles is included. A 30% retainer reserves your date, and the balance is due a week before your session."
+  "footnote": "Travel within 50 miles is included. A 50% retainer reserves your date, and the balance is due a week before your session."
 }

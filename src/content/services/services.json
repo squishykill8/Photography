@@ -15,7 +15,7 @@
           "description": "For intimate ceremonies and courthouse weddings.",
           "includes": [
             "Up to 2 hours of coverage",
-            "Online gallery of 150+ edited photos",
+            "High-resolution and carefully edited online gallery of 150+ photos",
             "Print release",
             "Delivery within 3 weeks"
           ],
@@ -29,19 +29,38 @@
           "includes": [
             "Up to 8 hours of coverage",
             "Engagement photography session",
-            "Pre-wedding consultation: discuss as much as needed before your special day",
-            "Second Shooter for 6 hours",
+            "Pre-wedding consultation: discuss & plan as much as needed before your special day",
             "High-resolution and carefully edited online gallery of 400+ photos",
             "Print release",
-            "Delivery within 6 weeks"
+            "Delivery within 4 weeks"
           ],
           "highlight": true
+        },
+        {
+          "name": "Full Service",
+          "price": "$3600",
+          "priceNote": "",
+          "description": "Full coverage of the ceremony and reception. Additional photographer included.",
+          "includes": [
+            "Up to 10 hours of coverage",
+            "Engagement photography session",
+            "Pre-wedding consultation: discuss & plan as much as needed before your special day",
+            "High-resolution and carefully edited online gallery of 600+ photos",
+            "Print release",
+            "Second Photographer for 6 hours",
+            "Delivery within 6 weeks"
+          ],
+          "highlight": false
         }
       ],
       "addOns": [
         {
           "name": "Additional hour of coverage",
-          "price": "$300"
+          "price": "$250/hr"
+        },
+        {
+          "name": "Second Photographer",
+          "price": "$60/hr"
         },
         {
           "name": "Rehearsal dinner coverage",
@@ -57,12 +76,12 @@
       "packages": [
         {
           "name": "Portrait Session",
-          "price": "$350",
+          "price": "$300",
           "priceNote": "",
           "description": "Individuals, couples, and engagement photos.",
           "includes": [
-            "Up to 1-hour session",
-            "60+ photos",
+            "30 minute session",
+            "High-resolution and carefully edited online gallery of 60+ photos",
             "Print release"
           ],
           "highlight": true
